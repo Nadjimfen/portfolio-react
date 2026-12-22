@@ -6,6 +6,12 @@ import "./Navbar.css";
 
 function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
+    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  });
   const location = useLocation();
   const reduceMotion = useReducedMotion();
   const { language, setLanguage, t } = useLanguage();
@@ -26,6 +32,23 @@ function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem("portfolio-theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
+    const closeOnEscape = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, []);
+
   return (
     <motion.nav
       className={`navbar${isScrolled ? " navbar--scrolled" : ""}`}
@@ -33,7 +56,19 @@ function Navbar() {
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: reduceMotion ? 0 : 0.35, ease: "easeOut" }}
     >
-      <ul>
+      <button
+        type="button"
+        className="navbar-menu-button"
+        aria-expanded={menuOpen}
+        aria-controls="primary-navigation"
+        aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul id="primary-navigation" className={menuOpen ? "navbar-menu navbar-menu--open" : "navbar-menu"}>
         {links.map((link) => {
           const isActive = normalizedPath === link.to;
 
@@ -57,18 +92,29 @@ function Navbar() {
           );
         })}
       </ul>
-      <label className="language-switcher">
-        <span className="language-label">{t.nav.language}</span>
-        <select
-          value={language}
-          onChange={(event) => setLanguage(event.target.value)}
-          aria-label={t.nav.language}
+      <div className="navbar-actions">
+        <button
+          type="button"
+          className="theme-switcher"
+          onClick={() => setTheme((currentTheme) => currentTheme === "dark" ? "light" : "dark")}
+          aria-label={theme === "dark" ? "Activer le mode clair" : "Activer le mode sombre"}
+          title={theme === "dark" ? "Mode clair" : "Mode sombre"}
         >
-          <option value="fr">FR</option>
-          <option value="en">EN</option>
-          <option value="ar">AR</option>
-        </select>
-      </label>
+          <span aria-hidden="true">{theme === "dark" ? "☀" : "☾"}</span>
+        </button>
+        <label className="language-switcher">
+          <span className="language-label">{t.nav.language}</span>
+          <select
+            value={language}
+            onChange={(event) => setLanguage(event.target.value)}
+            aria-label={t.nav.language}
+          >
+            <option value="fr">FR</option>
+            <option value="en">EN</option>
+            <option value="ar">AR</option>
+          </select>
+        </label>
+      </div>
     </motion.nav>
   );
 }

@@ -15,7 +15,7 @@ function Footer() {
       viewport={{ once: true }}
       transition={{ duration: reduceMotion ? 0 : 0.45 }}
     >
-      <p>&copy; 2025 {t.footer}</p>
+      <p>&copy; 2026 {t.footer}</p>
     </motion.footer>
   );
 }
