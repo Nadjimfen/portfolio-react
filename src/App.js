@@ -12,22 +12,29 @@ import Navbar from "./component/Navbar";
 import "./component/Navbar.css";
 import "./component/Footer.css";
 import Footer from "./component/Footer";
+import ScrollProgress from "./component/ScrollProgress";
+import Experience from "./Pages/Experience";
+import { LanguageProvider } from "./component/LanguageContext";
 import "./App.css";
 
 function App() {
   return (
-    <Router>
-      <div className="app">
-        <Navbar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
-        <Footer />
-      </div>
-    </Router>
+    <LanguageProvider>
+      <Router>
+        <div className="app">
+          <ScrollProgress />
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/experience" element={<Experience />} />
+            <Route path="/contact" element={<Contact />} />
+          </Routes>
+          <Footer />
+        </div>
+      </Router>
+    </LanguageProvider>
   );
 }
 

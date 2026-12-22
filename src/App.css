@@ -2,6 +2,18 @@
   text-align: center;
 }
 
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 1100;
+  transform-origin: 0%;
+  background: #ff9800;
+  pointer-events: none;
+}
+
 .App-logo {
   height: 40vmin;
   pointer-events: none;

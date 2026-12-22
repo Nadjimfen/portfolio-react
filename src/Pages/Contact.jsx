@@ -1,15 +1,19 @@
 import React, { useRef } from "react";
 import emailjs from "@emailjs/browser";
 import { FaEnvelope, FaLinkedin, FaGithub } from "react-icons/fa";
+import { motion, useReducedMotion } from "motion/react";
+import { useLanguage } from "../component/LanguageContext";
 
 function Contact() {
   const form = useRef();
+  const reduceMotion = useReducedMotion();
+  const { t } = useLanguage();
 
   const sendEmail = (e) => {
     e.preventDefault();
 
-    // Récupérer les données de l'utilisateur
-    const userEmail = form.current.user_email.value;
+    
+    const username = form.current.user_name.value;
 
     emailjs
       .sendForm(
@@ -20,13 +24,13 @@ function Contact() {
       )
       .then(
         (result) => {
-          alert(`Message envoyé par : ${userEmail}`); // Affiche l'email de l'utilisateur
-          console.log(`Message envoyé par : ${userEmail}`);
+          alert(`${t.contact.sent} : ${username}`);
+          console.log(`Message envoyé par : ${username}`);
           console.log(result.text);
           form.current.reset();
         },
         (error) => {
-          alert("Une erreur est survenue.");
+          alert(t.contact.error);
           console.log(error.text);
         }
       );
@@ -37,115 +41,113 @@ function Contact() {
   };
 
   return (
-    <div
+    <motion.div
       className="contact"
-      style={{
-        backgroundColor: "#000",
-        color: "#fff",
-        padding: "50px",
-        textAlign: "center",
-      }}
+      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: reduceMotion ? 0 : 0.5 }}
     >
-      <h1>Contactez-moi</h1>
-      <p>
-        Je suis disponible pour discuter de nouvelles opportunités. N'hésitez
-        pas à me joindre !
-      </p>
+      <motion.h1
+        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: reduceMotion ? 0 : 0.45 }}
+      >
+        {t.contact.title}
+      </motion.h1>
+      <motion.div
+        className="contact-value"
+        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: reduceMotion ? 0 : 0.45 }}
+      >
+        {t.contact.value}
+      </motion.div>
+      <motion.p
+        initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: reduceMotion ? 0 : 0.45, delay: 0.08 }}
+      >
+        {t.contact.intro}
+      </motion.p>
 
       <form
         ref={form}
         onSubmit={sendEmail}
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          maxWidth: "500px",
-          margin: "0 auto",
-        }}
+        className="contact-form"
       >
         <input
           type="text"
           name="user_name"
-          placeholder="Votre Nom"
+          placeholder={t.contact.name}
           required
-          style={{ padding: "10px", marginBottom: "10px" }}
+          aria-label={t.contact.name}
         />
         <input
           type="email"
           name="user_email"
-          placeholder="Votre Email"
+          placeholder={t.contact.email}
           required
-          style={{ padding: "10px", marginBottom: "10px" }}
+          aria-label={t.contact.email}
         />
         <textarea
           name="message"
-          placeholder="Votre Message"
+          placeholder={t.contact.message}
           required
-          style={{ padding: "10px", marginBottom: "10px" }}
+          aria-label={t.contact.message}
         ></textarea>
-        <button
+        <motion.button
           type="submit"
-          style={{
-            padding: "12px",
-            backgroundColor: "#ff9800",
-            color: "white",
-            fontSize: "1rem",
-            border: "none",
-            borderRadius: "5px",
-            cursor: "pointer",
-          }}
+          className="contact-submit"
+          whileHover={reduceMotion ? undefined : { y: -2, scale: 1.01 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+          transition={{ duration: reduceMotion ? 0 : 0.2 }}
         >
-          Envoyer
-        </button>
-        <button
+          {t.contact.send}
+        </motion.button>
+        <motion.button
           type="button"
+          className="contact-reset"
           onClick={resetForm}
-          style={{
-            padding: "12px",
-            backgroundColor: "#ff3333",
-            color: "white",
-            fontSize: "1rem",
-            border: "none",
-            borderRadius: "5px",
-            cursor: "pointer",
-          }}
+          whileHover={reduceMotion ? undefined : { y: -2, scale: 1.01 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+          transition={{ duration: reduceMotion ? 0 : 0.2 }}
         >
-          Réinitialiser
-        </button>
+          {t.contact.reset}
+        </motion.button>
       </form>
 
-      <div className="contact-links" style={{ marginTop: "30px" }}>
-        <a
+      <div className="contact-links">
+        <motion.a
           href="mailto:nadjimfennouch24@gmail.com"
-          style={{
-            color: "white",
-            fontSize: "1.2rem",
-            marginRight: "15px",
-          }}
+          whileHover={reduceMotion ? undefined : { y: -2 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.97 }}
         >
           <FaEnvelope /> Email
-        </a>
-        <a
+        </motion.a>
+        <motion.a
           href="https://www.linkedin.com/in/nadjim-fennouch-98731529b/"
           target="_blank"
           rel="noopener noreferrer"
-          style={{
-            color: "white",
-            fontSize: "1.2rem",
-            marginRight: "15px",
-          }}
+          whileHover={reduceMotion ? undefined : { y: -2 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.97 }}
         >
           <FaLinkedin /> LinkedIn
-        </a>
-        <a
+        </motion.a>
+        <motion.a
           href="https://github.com/Nadjimfen"
           target="_blank"
           rel="noopener noreferrer"
-          style={{ color: "white", fontSize: "1.2rem" }}
+          whileHover={reduceMotion ? undefined : { y: -2 }}
+          whileTap={reduceMotion ? undefined : { scale: 0.97 }}
         >
           <FaGithub /> GitHub
-        </a>
+        </motion.a>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

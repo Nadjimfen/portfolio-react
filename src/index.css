@@ -4,8 +4,9 @@
 
 body {
   font-family: sans-serif;
-  margin: 20px;
+  margin: 0;
   padding: 0;
+  background: #000;
 }
 
 h1 {
@@ -44,6 +45,44 @@ code {
 
 ul {
   padding-inline-start: 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html[dir="rtl"] .navbar-link,
+html[dir="rtl"] .home-copy,
+html[dir="rtl"] .home-project-row,
+html[dir="rtl"] .about-text,
+html[dir="rtl"] .experience-card,
+html[dir="rtl"] .experience-confidential,
+html[dir="rtl"] .contact {
+  text-align: right;
+}
+
+html[dir="rtl"] .language-switcher {
+  right: auto;
+  left: 18px;
+}
+
+@media (max-width: 768px) {
+  html[dir="rtl"] .language-switcher {
+    right: auto;
+    left: 4px;
+  }
+
+  html[dir="rtl"] .navbar ul {
+    padding-right: 0;
+    padding-left: 58px;
+  }
 }
 
 * {

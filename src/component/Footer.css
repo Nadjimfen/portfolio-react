@@ -1,6 +1,11 @@
 .footer {
-    background-color: #3a9691;
-    color: white;
-    text-align: center;
-    padding: 1rem;
-  }
+  background-color: #266966;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.footer p {
+  margin: 0;
+}
