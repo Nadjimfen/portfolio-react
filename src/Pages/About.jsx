@@ -1,13 +1,14 @@
+
 import React from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { useLanguage } from "../component/LanguageContext";
-
 function About() {
     const reduceMotion = useReducedMotion();
     const { t } = useLanguage();
+
     return (
-        <motion.div 
-            className="about" 
+        <motion.main
+            className="about"
             initial={reduceMotion ? false : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
@@ -31,17 +32,19 @@ function About() {
                 {t.about.intro}
             </motion.p>
             <div className="about-content">
-                <motion.img 
-                    src="/Myphoto.jpg" 
+                <motion.img
+                    src="/Myphoto.jpg"
                     alt={t.about.portrait}
-                    className="about-image" 
+                    className="about-image"
+                    loading="eager"
+                    decoding="async"
                     initial={reduceMotion ? false : { scale: 0.96, opacity: 0 }}
                     whileInView={{ scale: 1, opacity: 1 }}
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: reduceMotion ? 0 : 0.5, delay: 0.2 }}
                 />
-                <motion.div 
-                    className="about-text" 
+                <motion.section
+                    className="about-text"
                     initial={reduceMotion ? false : { opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
@@ -68,9 +71,9 @@ function About() {
                     <motion.p className="about-cta">
                         {t.about.cta}
                     </motion.p>
-                </motion.div>
+                </motion.section>
             </div>
-        </motion.div>
+        </motion.main>
     );
 }
 
