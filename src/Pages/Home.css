@@ -59,6 +59,26 @@
   background: #2448c7;
 }
 
+.home-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.home-cv {
+  background: transparent;
+  border: 1px solid #3159df;
+  color: #3159df;
+  box-shadow: none;
+  text-decoration: none;
+  text-align: center;
+}
+
+.home-cv:hover {
+  background: rgba(49, 89, 223, 0.08);
+}
+
 .profile-code {
   width: 100%;
   min-height: 300px;
@@ -246,8 +266,16 @@
   }
 
   .btn {
-    width: 100%;
     min-height: 48px;
+  }
+
+  .home-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .home-actions .btn {
+    width: 100%;
   }
 
   .skills-preview {

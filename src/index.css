@@ -212,6 +212,12 @@ html[data-theme="dark"] .footer {
   background: #111827;
 }
 
+html[data-theme="dark"] .home-cv,
+html[data-theme="dark"] .about-cv {
+  border-color: #91a9ff;
+  color: #91a9ff;
+}
+
 @media (max-width: 768px) {
   html[data-theme="dark"] .navbar-menu {
     background: rgba(10, 14, 24, 0.98);

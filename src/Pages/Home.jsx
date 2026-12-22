@@ -29,16 +29,29 @@ function Home() {
           >
             {t.home.intro}
           </motion.p>
-          <motion.button
-            type="button"
-            onClick={() => navigate("/projects")}
-            className="btn home-primary"
+          <motion.div
+            className="home-actions"
             variants={{ hidden: { opacity: 0, y: 10 }, visible: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.4 } } }}
-            whileHover={reduceMotion ? undefined : { y: -2, scale: 1.02 }}
-            whileTap={reduceMotion ? undefined : { scale: 0.97 }}
           >
-            {t.home.projectsButton}
-          </motion.button>
+            <motion.button
+              type="button"
+              onClick={() => navigate("/projects")}
+              className="btn home-primary"
+              whileHover={reduceMotion ? undefined : { y: -2, scale: 1.02 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+            >
+              {t.home.projectsButton}
+            </motion.button>
+            <motion.a
+              href="/CV_2026-12-22_Nadjim_Fennouch.pdf"
+              download
+              className="btn home-cv"
+              whileHover={reduceMotion ? undefined : { y: -2, scale: 1.02 }}
+              whileTap={reduceMotion ? undefined : { scale: 0.97 }}
+            >
+              {t.home.cvButton}
+            </motion.a>
+          </motion.div>
         </motion.div>
 
         <motion.div

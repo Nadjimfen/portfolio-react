@@ -25,6 +25,7 @@ const translations = {
       ctaTitle: "Un projet en tête ?",
       ctaText: "Écrivez-moi pour répondre à votre besoin sous 48 heures.",
       ctaButton: "Me contacter",
+      cvButton: "Télécharger mon CV",
     },
     about: {
       title: "À Propos de Moi",
@@ -40,6 +41,7 @@ const translations = {
       goalText: "Je suis à la recherche d’opportunités pour collaborer avec des entreprises innovantes et contribuer à des projets ambitieux.",
       cta: "Vous avez une idée ou un besoin web ? Discutons ensemble de la meilleure solution.",
       portrait: "Portrait de Fennouch Nadjim",
+      cvButton: "Télécharger mon CV",
     },
     projects: {
       title: "Mes Projets",
@@ -115,6 +117,7 @@ const translations = {
       ctaTitle: "Have a project in mind?",
       ctaText: "Write to me and I will respond within 48 hours.",
       ctaButton: "Contact me",
+      cvButton: "Download my CV",
     },
     about: {
       title: "About Me",
@@ -130,6 +133,7 @@ const translations = {
       goalText: "I am looking for opportunities to collaborate with innovative companies and contribute to ambitious projects.",
       cta: "Have an idea or a web need? Let’s discuss the best solution.",
       portrait: "Portrait of Fennouch Nadjim",
+      cvButton: "Download my CV",
     },
     projects: {
       title: "My Projects",
@@ -205,6 +209,7 @@ const translations = {
       ctaTitle: "هل لديك مشروع؟",
       ctaText: "راسلني وسأجيبك خلال 48 ساعة.",
       ctaButton: "اتصل بي",
+      cvButton: "تحميل سيرتي الذاتية",
     },
     about: {
       title: "نبذة عني",
@@ -220,6 +225,7 @@ const translations = {
       goalText: "أبحث عن فرص للتعاون مع الشركات المبتكرة والمساهمة في مشاريع طموحة.",
       cta: "لديك فكرة أو حاجة إلى موقع؟ لنناقش معًا الحل الأنسب.",
       portrait: "صورة نجيم فنوش",
+      cvButton: "تحميل سيرتي الذاتية",
     },
     projects: {
       title: "مشاريعي",

@@ -71,6 +71,15 @@ function About() {
                     <motion.p className="about-cta">
                         {t.about.cta}
                     </motion.p>
+                    <motion.a
+                        href="/CV_2026-12-22_Nadjim_Fennouch.pdf"
+                        download
+                        className="about-cv"
+                        whileHover={reduceMotion ? undefined : { y: -2, scale: 1.01 }}
+                        whileTap={reduceMotion ? undefined : { scale: 0.98 }}
+                    >
+                        {t.about.cvButton}
+                    </motion.a>
                 </motion.section>
             </div>
         </motion.main>
