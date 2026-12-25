@@ -43,8 +43,8 @@ function Home() {
               {t.home.projectsButton}
             </motion.button>
             <motion.a
-              href="/CV_2026-12-22_Nadjim_Fennouch.pdf"
-              download
+              href={`${process.env.PUBLIC_URL}/CV_2026-12-25_Nadjim_Fennouch.pdf`}
+              download="CV_2026-12-25_Nadjim_Fennouch.pdf"
               className="btn home-cv"
               whileHover={reduceMotion ? undefined : { y: -2, scale: 1.02 }}
               whileTap={reduceMotion ? undefined : { scale: 0.97 }}

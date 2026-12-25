@@ -72,8 +72,8 @@ function About() {
                         {t.about.cta}
                     </motion.p>
                     <motion.a
-                        href="/CV_2026-12-22_Nadjim_Fennouch.pdf"
-                        download
+                        href={`${process.env.PUBLIC_URL}/CV_2026-12-25_Nadjim_Fennouch.pdf`}
+                        download="CV_2026-12-25_Nadjim_Fennouch.pdf"
                         className="about-cv"
                         whileHover={reduceMotion ? undefined : { y: -2, scale: 1.01 }}
                         whileTap={reduceMotion ? undefined : { scale: 0.98 }}
