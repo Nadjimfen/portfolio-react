@@ -27,10 +27,25 @@ function Projects() {
   const projects = [
     {
       id: 1,
-      img: "/vL.jpeg",
+      img: "/projet_location/Page accueil.png",
       title: t.projects.vehicleTitle,
       desc: t.projects.vehicleDesc,
-      screenshots: []
+      screenshots: [
+        "/projet_location/Page accueil.png",
+        "/projet_location/AUTO DISPO.png",
+        "/projet_location/AUTO OCCUPER.png",
+        "/projet_location/AUTO RESERVE.png",
+        "/projet_location/lux vehicule.png",
+        "/projet_location/AJOUT VEHICULE.png",
+        "/projet_location/MODIFIER ET SUPPRI;ER VEHICULE.png",
+        "/projet_location/MODIFIER FORMULAIRE.png",
+        "/projet_location/CLIENTS LISTE.png",
+        "/projet_location/Capture d’écran 2022-06-08 171351.png",
+        "/projet_location/Capture d’écran 2022-06-09 143903.png",
+        "/projet_location/PAGE CONNEXION.png",
+        "/projet_location/PAGE INSCRIPTION.png",
+        "/projet_location/ADMIN CONNEXION.png"
+      ]
     },
     {
       id: 2,
@@ -61,6 +76,16 @@ function Projects() {
       desc: t.projects.schoolDesc,
       confidential: true,
       screenshots: []
+    },
+    {
+      id: 4,
+      img: "/projet_mychop/MyChop Accueil.png",
+      title: t.projects.mychopTitle,
+      desc: t.projects.mychopDesc,
+      liveUrl: "https://node-magvent-38cx.vercel.app/",
+      screenshots: [
+        "/projet_mychop/MyChop Accueil.png"
+      ]
     }
   ];
 
@@ -131,6 +156,18 @@ function Projects() {
             <motion.p>
               {project.desc}
             </motion.p>
+            {project.liveUrl && (
+              <a
+                href={project.liveUrl}
+                className="project-live-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(event) => event.stopPropagation()}
+                onKeyDown={(event) => event.stopPropagation()}
+              >
+                {t.projects.mychopVisit}
+              </a>
+            )}
             {project.confidential && (
               <motion.div className="confidential-project-badge">
                 <span>{t.projects.confidential}</span>
@@ -200,12 +237,9 @@ function Projects() {
 
             {/* Galerie des captures */}
             <div
+              className="modal-gallery"
               style={{
-                display: "flex",
-                gap: "20px",
-                overflowX: "auto",
-                padding: "20px",
-                maxWidth: "80%"
+                scrollbarWidth: "thin"
               }}
             >
               {selectedProject.screenshots.map((screenshot, i) => (
@@ -230,7 +264,6 @@ function Projects() {
                   <img
                     src={screenshot}
                     alt={`Capture ${i + 1}`}
-                    style={{ width: "100%", display: "block", borderRadius: "7px" }}
                   />
                 </motion.button>
               ))}
@@ -241,12 +274,7 @@ function Projects() {
               <motion.img
                 src={selectedScreenshot}
                 alt="Capture en grand"
-                style={{
-                  marginTop: "20px",
-                  width: "60%",
-                  borderRadius: "10px",
-                  border: "3px solid #fff"
-                }}
+                className="modal-selected-image"
                 initial={reduceMotion ? false : { scale: 0.96, opacity: 0 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: reduceMotion ? 0 : 0.35 }}
