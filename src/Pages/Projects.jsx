@@ -27,24 +27,24 @@ function Projects() {
   const projects = [
     {
       id: 1,
-      img: "/projet_location/Page accueil.png",
+      img: "/projet_location/Page_accueil.png",
       title: t.projects.vehicleTitle,
       desc: t.projects.vehicleDesc,
       screenshots: [
-        "/projet_location/Page accueil.png",
-        "/projet_location/AUTO DISPO.png",
-        "/projet_location/AUTO OCCUPER.png",
-        "/projet_location/AUTO RESERVE.png",
-        "/projet_location/lux vehicule.png",
-        "/projet_location/AJOUT VEHICULE.png",
-        "/projet_location/MODIFIER ET SUPPRI;ER VEHICULE.png",
-        "/projet_location/MODIFIER FORMULAIRE.png",
-        "/projet_location/CLIENTS LISTE.png",
-        "/projet_location/Capture d’écran 2022-06-08 171351.png",
-        "/projet_location/Capture d’écran 2022-06-09 143903.png",
-        "/projet_location/PAGE CONNEXION.png",
-        "/projet_location/PAGE INSCRIPTION.png",
-        "/projet_location/ADMIN CONNEXION.png"
+        "/projet_location/Page_accueil.png",
+        "/projet_location/Main.png",
+        "/projet_location/AUTO_DISPO.png",
+        "/projet_location/AUTO_OCCUPER.png",
+        "/projet_location/AUTO_RESERVE.png",
+        "/projet_location/lux_vehicule.png",
+        "/projet_location/AJOUT_VEHICULE.png",
+        "/projet_location/MODIFIER_ET_SUPPRI_ER_VEHICULE.png",
+        "/projet_location/MODIFIER_FORMULAIRE.png",
+        "/projet_location/CLIENTS_LISTE.png",
+        "/projet_location/CLIENTS_LISTE_2.png",
+        "/projet_location/PAGE_CONNEXION.png",
+        "/projet_location/PAGE_INSCRIPTION.png",
+        "/projet_location/ADMIN_CONNEXION.png"
       ]
     },
     {
